@@ -1,0 +1,33 @@
+# 🌷 Tulip Garden
+
+An endless, serene three.js tulip garden with generative ambient music and hidden
+"I love you" notes in ~45 languages.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+## Make it yours
+| File | What it controls |
+|---|---|
+| `src/config/tulips.config.js` | tulip colours (petal + tip + weight), layout (`drifts` / `mixed` / `rows`), density, breeze, wander speed, golden-tulip rarity, music volume, love-note frequency |
+| `src/config/personal.config.js` | a name / sender for a personal garden — leave empty for generic |
+| `src/config/phrases.js` | the "I love you" phrases |
+
+You can also add colours live from the ✿ panel (or press **G**). Panel tweaks are saved in the
+browser until you edit `tulips.config.js` again (or hit "Reset to config file").
+
+## Controls
+Toolbar (top-right): **Sound · Night · Wander · Garden · ?**
+- drag to look · **WASD** / arrows to walk
+- click a tulip → it blooms and whispers a love note
+- **Space** auto-wander · **N** night · **M** mute · **G** garden settings · **?** help
+- 🤫 rare glowing **golden tulips** · type **love** anywhere
+
+## How it works
+- **Infinite garden** – 10 m tiles stream in around the camera and are recycled; each tile is seeded by its
+  coordinates so the garden is always the same when you come back. Tulips are `InstancedMesh`es
+  (procedural petals/stem/leaves) with a world-space wind shader.
+- **Realism** – procedural veined, translucent petals, waxy leaves, bump-mapped soil, dense grass, soft shadows near you, LOD for distant tulips, bloom + vignette + grain. Set `quality: 'high'` if your machine struggles.
+- **Music** – synthesised live with the Web Audio API (pad chords, pentatonic chimes, wind) — no audio files.

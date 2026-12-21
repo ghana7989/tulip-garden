@@ -1,0 +1,90 @@
+:root {
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Hoefler Text', Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f4dcc4; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(30, 18, 10, 0.32) 100%); }
+body.night .vignette { background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(2, 4, 14, 0.5) 100%); }
+#notes { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.note {
+  position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; will-change: transform, opacity;
+  color: #fffaf2;
+  text-shadow: 0 0 10px rgba(255, 214, 160, 0.95), 0 0 28px rgba(255, 180, 130, 0.6), 0 1px 2px rgba(90, 50, 20, 0.35);
+}
+.note .t { font-family: var(--serif); font-weight: 500; font-style: italic; letter-spacing: 0.01em; }
+.note .l { font: 600 0.3em/1.6 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.85; margin-top: 0.3em; }
+
+.intro {
+  position: fixed; inset: 0; display: grid; place-items: center; cursor: pointer; z-index: 5;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 240, 220, 0.25), rgba(244, 220, 196, 0.75));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: opacity 2.4s ease, backdrop-filter 2.4s ease, visibility 0s linear 2.4s;
+}
+.intro.gone { opacity: 0; visibility: hidden; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
+.intro-inner { text-align: center; color: #5a3d2b; padding: 2rem; animation: rise 2.2s ease both; }
+.intro h1 { font: italic 400 clamp(2.4rem, 7vw, 5rem)/1.05 var(--serif); margin: 0 0 0.6rem; letter-spacing: 0.01em; }
+.intro .sub { font: 400 clamp(1rem, 2.4vw, 1.35rem)/1.4 var(--serif); font-style: italic; margin: 0 0 2.4rem; opacity: 0.8; }
+.intro .enter { font: 600 0.72rem/1 var(--sans); letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.7; animation: breathe 3.5s ease-in-out infinite; }
+.intro .enter span { opacity: 0.6; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes breathe { 50% { opacity: 0.3; } }
+
+.hint {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 2;
+  font: 600 0.68rem/1 var(--sans); letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255, 250, 240, 0.92);
+  text-shadow: 0 1px 8px rgba(80, 50, 20, 0.45); opacity: 0; transition: opacity 2s ease; pointer-events: none; white-space: nowrap;
+}
+body.entered .hint { opacity: 1; }
+body.entered .hint.faded { opacity: 0; }
+
+.toolbar {
+  position: fixed; top: 16px; right: 16px; z-index: 6; display: flex; gap: 6px; padding: 6px;
+  border-radius: 999px; background: rgba(40, 28, 22, 0.32); border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 6px 24px rgba(40, 20, 10, 0.18);
+  opacity: 0; transform: translateY(-8px); transition: opacity 1.2s ease 0.6s, transform 1.2s ease 0.6s; pointer-events: none;
+}
+body.entered .toolbar { opacity: 1; transform: none; pointer-events: auto; }
+.toolbar button {
+  display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 11px; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: #fffaf2; font: 600 0.74rem/1 var(--sans); letter-spacing: 0.06em; transition: background 0.25s, color 0.25s;
+}
+.toolbar button:hover { background: rgba(255, 248, 238, 0.2); }
+.toolbar button.active { background: rgba(255, 246, 230, 0.92); color: #4a3020; }
+.toolbar #btn-help { width: 36px; padding: 0; justify-content: center; font-size: 0.9rem; }
+.toolbar svg { width: 17px; height: 17px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#btn-sound .off, #btn-sound.muted .on { display: none; }
+#btn-sound.muted .off { display: block; }
+@media (max-width: 640px) { .toolbar button span { display: none; } .toolbar button { padding: 0 10px; } }
+
+.help {
+  position: fixed; top: 70px; right: 16px; z-index: 6; width: min(340px, calc(100vw - 32px)); padding: 18px 20px; border-radius: 16px;
+  background: rgba(40, 28, 22, 0.72); color: #fff7ec; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  font: 400 0.82rem/1.5 var(--sans); transition: opacity 0.4s, transform 0.4s; cursor: pointer;
+}
+.help.hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+.help h2 { margin: 0 0 10px; font: italic 400 1.4rem/1.2 var(--serif); }
+.help dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; }
+.help dt { font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+.help dd { margin: 0; opacity: 0.85; }
+.help p { margin: 0; opacity: 0.8; }
+
+body.night .intro { background: radial-gradient(ellipse at 50% 60%, rgba(40, 50, 90, 0.2), rgba(14, 20, 44, 0.7)); }
+body.night .intro-inner { color: #f1e8ff; }
+
+.golden-card {
+  position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 4; text-align: center; cursor: pointer;
+  padding: 2rem 2.6rem; border-radius: 18px; max-width: min(90vw, 560px);
+  background: rgba(255, 246, 225, 0.42); border: 1px solid rgba(255, 230, 160, 0.7);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 60px rgba(255, 200, 80, 0.45);
+  color: #5a3d1b; transition: opacity 1.6s ease, transform 1.6s ease;
+}
+.golden-card p { margin: 0.2rem 0; font: italic 400 clamp(1.2rem, 3vw, 1.7rem)/1.35 var(--serif); }
+.golden-card .sig { margin-top: 1rem; font-size: 1.1rem; opacity: 0.8; }
+.golden-card.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, -46%); }
+
+.lil-gui.root { position: fixed; top: 70px; right: 16px; max-height: calc(100vh - 90px); overflow-y: auto; z-index: 6; --background-color: rgba(40, 30, 25, 0.82); --font-family: var(--sans); }
