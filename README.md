@@ -46,9 +46,10 @@ Only people with that link see the personal version. It is encoded, not encrypte
 the link can decode it, so share it only with the person it's for.
 
 ## Controls
-Toolbar (top-right): **Sound · Night · Wander · Garden · ?**
+Toolbar (top-right): **Sound · Night · Wander · Full screen · Garden · ?**
 - drag to look · **WASD** / arrows to walk
 - click a tulip → it blooms and whispers a love note
+- opens **full screen** when you enter — **F** or the toolbar button toggles it, and your choice is remembered (set `fullscreen: false` in `tulips.config.js` to start windowed)
 - **Space** auto-wander · **N** night · **M** mute · **G** garden settings · **?** help
 - 🤫 rare glowing **golden tulips** · type **love** anywhere
 

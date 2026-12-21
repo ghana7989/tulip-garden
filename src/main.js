@@ -96,7 +96,37 @@ controls.onHover = (e) => {
 
 // ---------- toolbar + panel ----------
 const $ = (id) => document.getElementById(id);
-const btn = { sound: $('btn-sound'), night: $('btn-night'), walk: $('btn-walk'), garden: $('btn-settings'), help: $('btn-help') };
+const btn = { sound: $('btn-sound'), night: $('btn-night'), walk: $('btn-walk'), garden: $('btn-settings'), help: $('btn-help'), full: $('btn-fullscreen') };
+
+// ---------- full screen ----------
+const root = document.documentElement;
+const canFullscreen = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function enterFullscreen() {
+  if (!canFullscreen || isFullscreen()) return;
+  const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root, { navigationUI: 'hide' });
+  p?.catch?.(() => {});
+}
+function exitFullscreen() {
+  if (!isFullscreen()) return;
+  const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  p?.catch?.(() => {});
+}
+// The button/F key toggle full screen now and remember it as the default for next visit.
+function setFullscreen(on) {
+  settings.fullscreen = on;
+  saveSettings(settings);
+  on ? enterFullscreen() : exitFullscreen();
+}
+function syncFullscreenButton() {
+  const on = isFullscreen();
+  btn.full.classList.toggle('active', on);
+  btn.full.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen';
+}
+if (!canFullscreen) btn.full.hidden = true; // e.g. iPhone Safari
+document.addEventListener('fullscreenchange', syncFullscreenButton);
+document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+btn.full.addEventListener('click', () => setFullscreen(!isFullscreen()));
 
 function setNight(on) {
   settings.night = on;
@@ -123,6 +153,7 @@ const panel = createSettingsPanel(settings, {
   onNight: (v) => setNight(v),
   onWander: (v) => setWander(v),
   onQuality: () => location.reload(),
+  onFullscreen: canFullscreen ? (v) => setFullscreen(v) : null,
 });
 btn.night.classList.toggle('active', !!settings.night);
 btn.night.querySelector('span').textContent = settings.night ? 'Day' : 'Night';
@@ -141,6 +172,7 @@ $('intro-sub').textContent = personal.subtitle;
 function enter() {
   if (controls.enabled) return;
   intro.classList.add('gone');
+  if (settings.fullscreen) enterFullscreen(); // needs the click/key press that got us here
   controls.enabled = true;
   notes.enabled = true;
   audio.start(settings.volume);
@@ -154,6 +186,7 @@ addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, select, .lil-gui')) return;
   if (!controls.enabled) { if (e.code === 'Enter' || e.code === 'Space') enter(); return; }
   if (e.code === 'KeyM') toggleMute();
+  if (e.code === 'KeyF' && canFullscreen) setFullscreen(!isFullscreen());
   if (e.code === 'KeyN') setNight(!settings.night);
   if (e.code === 'KeyG') btn.garden.classList.toggle('active', panel.toggle());
   if (e.code === 'Space') { e.preventDefault(); setWander(!settings.autoWander); }

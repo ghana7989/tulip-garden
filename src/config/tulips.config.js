@@ -33,6 +33,7 @@ export default {
   wind: 1,               // 0 – 2     (breeze strength)
   autoWander: false,     // true = the camera slowly strolls on its own
   walkSpeed: 0.55,       // 0 – 2     (auto-wander speed, metres/second)
+  fullscreen: true,      // go full screen when entering the garden (toggle any time with F)
   night: false,          // start in night mode (toggle any time with N)
   goldenChance: 1 / 3500, // rare golden tulips — click one for a surprise
   quality: 'ultra',      // 'ultra' (shadows, bloom, max detail) or 'high' (faster on older machines)

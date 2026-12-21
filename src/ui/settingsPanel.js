@@ -12,7 +12,7 @@ const PRESETS = [
   { name: 'Night', petal: '#3b1f4a', tip: '#7a4e8c' },
 ];
 
-export function createSettingsPanel(settings, { onRebuild, onWind, onVolume, onNight, onWander, onQuality }) {
+export function createSettingsPanel(settings, { onRebuild, onWind, onVolume, onNight, onWander, onQuality, onFullscreen }) {
   const gui = new GUI({ title: '✿ Garden', width: 290 });
   gui.hide();
 
@@ -22,6 +22,7 @@ export function createSettingsPanel(settings, { onRebuild, onWind, onVolume, onN
 
   const view = gui.addFolder('View');
   view.add(settings, 'night').name('Night mode').listen().onChange(onNight);
+  if (onFullscreen) view.add(settings, 'fullscreen').name('Start full screen').listen().onChange(onFullscreen);
   view.add(settings, 'autoWander').name('Auto-wander').listen().onChange(onWander);
   view.add(settings, 'walkSpeed', 0, 2, 0.01).name('Wander speed').onChange(save);
   view.add(settings, 'quality', { 'Ultra (shadows, bloom)': 'ultra', 'High (faster)': 'high' }).name('Quality')

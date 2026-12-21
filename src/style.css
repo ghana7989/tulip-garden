@@ -58,6 +58,9 @@ body.entered .toolbar { opacity: 1; transform: none; pointer-events: auto; }
 .toolbar svg { width: 17px; height: 17px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 #btn-sound .off, #btn-sound.muted .on { display: none; }
 #btn-sound.muted .off { display: block; }
+#btn-fullscreen .off, #btn-fullscreen.active .on { display: none; }
+#btn-fullscreen.active .off { display: block; }
+.toolbar button[hidden] { display: none; }
 @media (max-width: 640px) { .toolbar button span { display: none; } .toolbar button { padding: 0 10px; } }
 
 .help {
