@@ -17,12 +17,24 @@ function fromHash() {
   }
 }
 
-// Build-time values from GitHub Actions secrets (PERSONAL_NAME / PERSONAL_FROM).
+// Build-time values from optional GitHub Actions secrets (see README). Unset ones are ignored.
+const env = import.meta.env;
+const parsePhrases = (raw) =>
+  (raw || '')
+    .split('\n')
+    .map((line) => line.split('|'))
+    .filter(([text]) => text && text.trim())
+    .map(([text, lang = '']) => ({ text, lang }));
 const fromEnv = Object.fromEntries(
   Object.entries({
-    name: import.meta.env.VITE_PERSONAL_NAME,
-    from: import.meta.env.VITE_PERSONAL_FROM,
-  }).filter(([, v]) => typeof v === 'string' && v.trim())
+    name: env.VITE_PERSONAL_NAME,
+    from: env.VITE_PERSONAL_FROM,
+    introTitle: env.VITE_PERSONAL_INTRO_TITLE,
+    introSubtitle: env.VITE_PERSONAL_INTRO_SUBTITLE,
+    goldenMessage: env.VITE_PERSONAL_GOLDEN_MESSAGE?.replace(/\\n/g, '\n'),
+    extraPhrases: env.VITE_PERSONAL_EXTRA_PHRASES ? parsePhrases(env.VITE_PERSONAL_EXTRA_PHRASES) : undefined,
+    nameChance: env.VITE_PERSONAL_NAME_CHANCE ? Number(env.VITE_PERSONAL_NAME_CHANCE) : undefined,
+  }).filter(([, v]) => v !== undefined && v !== '' && !(typeof v === 'string' && !v.trim()) && !Number.isNaN(v))
 );
 
 // Precedence: config file < build secrets < private link hash.

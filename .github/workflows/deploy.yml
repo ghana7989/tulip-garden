@@ -28,6 +28,11 @@ jobs:
         env:
           VITE_PERSONAL_NAME: ${{ secrets.PERSONAL_NAME }}
           VITE_PERSONAL_FROM: ${{ secrets.PERSONAL_FROM }}
+          VITE_PERSONAL_INTRO_TITLE: ${{ secrets.PERSONAL_INTRO_TITLE }}
+          VITE_PERSONAL_INTRO_SUBTITLE: ${{ secrets.PERSONAL_INTRO_SUBTITLE }}
+          VITE_PERSONAL_GOLDEN_MESSAGE: ${{ secrets.PERSONAL_GOLDEN_MESSAGE }}
+          VITE_PERSONAL_EXTRA_PHRASES: ${{ secrets.PERSONAL_EXTRA_PHRASES }}
+          VITE_PERSONAL_NAME_CHANCE: ${{ secrets.PERSONAL_NAME_CHANCE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

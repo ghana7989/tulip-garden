@@ -19,9 +19,20 @@ You can also add colours live from the ✿ panel (or press **G**). Panel tweaks 
 browser until you edit `tulips.config.js` again (or hit "Reset to config file").
 
 ## Personalising the deployed site
-The deploy workflow reads two optional repo secrets and bakes them into the build:
-`PERSONAL_NAME` and `PERSONAL_FROM` (`gh secret set PERSONAL_NAME`). They stay out of the repo,
-but anyone who opens the site can see the result.
+Every field of `personal.config.js` can be set as an optional repo secret; unset ones fall back to the
+file (empty = generic). Set with `gh secret set <NAME>`, then re-run the deploy.
+
+| Secret | Field | Example |
+|---|---|---|
+| `PERSONAL_NAME` | `name` | `Likkiii` |
+| `PERSONAL_FROM` | `from` | `Pavan` |
+| `PERSONAL_INTRO_TITLE` | `introTitle` | `A garden for you` |
+| `PERSONAL_INTRO_SUBTITLE` | `introSubtitle` | `every flower here grew for you` |
+| `PERSONAL_GOLDEN_MESSAGE` | `goldenMessage` | `You found it.\nLove, me` |
+| `PERSONAL_EXTRA_PHRASES` | `extraPhrases` | one per line: `You are my sunshine\|Just us` |
+| `PERSONAL_NAME_CHANCE` | `nameChance` | `0.5` |
+
+Secrets keep values out of the repo, but anyone who opens the site can see the result.
 
 ## Private personalised link
 The deployed site is generic. To personalise it without putting names in the public repo or site,
