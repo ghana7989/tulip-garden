@@ -17,7 +17,16 @@ function fromHash() {
   }
 }
 
-const p = { ...fileConfig, ...fromHash() };
+// Build-time values from GitHub Actions secrets (PERSONAL_NAME / PERSONAL_FROM).
+const fromEnv = Object.fromEntries(
+  Object.entries({
+    name: import.meta.env.VITE_PERSONAL_NAME,
+    from: import.meta.env.VITE_PERSONAL_FROM,
+  }).filter(([, v]) => typeof v === 'string' && v.trim())
+);
+
+// Precedence: config file < build secrets < private link hash.
+const p = { ...fileConfig, ...fromEnv, ...fromHash() };
 
 const clean = (s) => (typeof s === 'string' ? s.trim() : '');
 const name = clean(p.name);

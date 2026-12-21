@@ -18,6 +18,11 @@ npm run dev      # http://localhost:5173
 You can also add colours live from the ✿ panel (or press **G**). Panel tweaks are saved in the
 browser until you edit `tulips.config.js` again (or hit "Reset to config file").
 
+## Personalising the deployed site
+The deploy workflow reads two optional repo secrets and bakes them into the build:
+`PERSONAL_NAME` and `PERSONAL_FROM` (`gh secret set PERSONAL_NAME`). They stay out of the repo,
+but anyone who opens the site can see the result.
+
 ## Private personalised link
 The deployed site is generic. To personalise it without putting names in the public repo or site,
 generate a link that carries the config in the URL hash (never sent to the server):

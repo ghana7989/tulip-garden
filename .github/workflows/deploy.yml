@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_PERSONAL_NAME: ${{ secrets.PERSONAL_NAME }}
+          VITE_PERSONAL_FROM: ${{ secrets.PERSONAL_FROM }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
