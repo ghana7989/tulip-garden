@@ -1,5 +1,23 @@
-import p from './config/personal.config.js';
+import fileConfig from './config/personal.config.js';
 import basePhrases from './config/phrases.js';
+
+// A private link can carry the personal config in the URL hash: #g=<base64url JSON>.
+// The hash is never sent to the server, so the public site stays generic.
+// Generate one with: npm run link -- --name "..." --from "..."
+function fromHash() {
+  const m = location.hash.match(/[#&]g=([^&]+)/);
+  if (!m) return {};
+  try {
+    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    return data && typeof data === 'object' ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+const p = { ...fileConfig, ...fromHash() };
 
 const clean = (s) => (typeof s === 'string' ? s.trim() : '');
 const name = clean(p.name);

@@ -18,6 +18,17 @@ npm run dev      # http://localhost:5173
 You can also add colours live from the ✿ panel (or press **G**). Panel tweaks are saved in the
 browser until you edit `tulips.config.js` again (or hit "Reset to config file").
 
+## Private personalised link
+The deployed site is generic. To personalise it without putting names in the public repo or site,
+generate a link that carries the config in the URL hash (never sent to the server):
+
+```bash
+npm run link -- --name "Ananya" --from "Pavan" --golden "You found it.\nLove, me" --phrase "You are my sunshine|Just us"
+```
+
+Only people with that link see the personal version. It is encoded, not encrypted: anyone who has
+the link can decode it, so share it only with the person it's for.
+
 ## Controls
 Toolbar (top-right): **Sound · Night · Wander · Garden · ?**
 - drag to look · **WASD** / arrows to walk
